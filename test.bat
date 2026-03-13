@@ -1,0 +1,6 @@
+@echo off
+echo Testing Registration...
+curl -X POST http://localhost:5000/api/auth/register -H "Content-Type: application/json" -d "{\"name\":\"Batch Test\",\"email\":\"batch_%RANDOM%@test.com\",\"password\":\"password123\",\"role\":\"student\"}"
+echo.
+echo Testing Login...
+curl -X POST http://localhost:5000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"batch_unique@test.com\",\"password\":\"password123\"}"
