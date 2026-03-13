@@ -12,6 +12,7 @@ const subjectSchema = new mongoose.Schema({
 
 const batchSchema = new mongoose.Schema({
     name: { type: String, required: true },
+    category: { type: String, default: "General" }, // Added category field
     image: { type: String, required: true }, // Logo URL
     subjects: [subjectSchema]
 }, { timestamps: true });

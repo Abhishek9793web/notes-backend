@@ -40,12 +40,13 @@ router.get("/", async (req, res) => {
 // POST /batches - Create a new batch
 router.post("/", verifyAdmin, async (req, res) => {
     try {
-        const { name, image } = req.body;
+        const { name, image, category } = req.body;
         if (!name || !image) return res.status(400).json({ message: "Name and Image URL are required" });
 
         const batch = await Batch.create({
             name,
             image,
+            category: category || "General",
             subjects: []
         });
         res.status(201).json(batch);
@@ -116,6 +117,7 @@ router.put("/:id", verifyAdmin, async (req, res) => {
         const updateData = {};
         if (name) updateData.name = name;
         if (image) updateData.image = image;
+        if (req.body.category) updateData.category = req.body.category;
         if (subjects) updateData.subjects = subjects;
 
         const batch = await Batch.findByIdAndUpdate(
