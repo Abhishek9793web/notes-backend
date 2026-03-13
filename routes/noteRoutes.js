@@ -1,6 +1,6 @@
 const express = require("express");
 const Note = require("../models/note");
-const auth = require("../middleware/authMiddleware");
+const { verifyToken: auth } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
