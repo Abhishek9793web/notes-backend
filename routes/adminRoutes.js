@@ -1,7 +1,8 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
-const Note = require("../models/note"); // Assuming Note model exists
+const Note = require("../models/note");
+const Batch = require("../models/Batch");
 
 const router = express.Router();
 
@@ -12,6 +13,7 @@ router.get("/stats", verifyAdmin, async (req, res) => {
     try {
         const totalUsers = await User.countDocuments();
         const totalNotes = await Note.countDocuments();
+        const totalBatches = await Batch.countDocuments();
 
         // Active in last 24h? For now, let's just count users created in last 24h as a proxy or stick to total.
         // Or if we had a lastLogin field. Let's keep it simple for now.
@@ -26,6 +28,7 @@ router.get("/stats", verifyAdmin, async (req, res) => {
         res.json({
             totalUsers,
             totalNotes,
+            totalBatches,
             recentUsers
         });
     } catch (error) {

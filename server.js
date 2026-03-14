@@ -23,5 +23,6 @@ app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/batches", require("./routes/batchRoutes"));
 app.use("/api/upload", require("./routes/uploadRoutes"));
 app.use("/api/resources", require("./routes/resourceRoutes"));
+app.use("/api/quizzes", require("./routes/quizRoutes"));
 
 app.listen(5000, () => console.log("🚀 Server running on port 5000"));
