@@ -1,6 +1,6 @@
 {
     "name": "Test Student",
-    "email": "student_unique_456@test.com",
-    "password": "password123",
-    "role": "student"
+    "email": "admin@notesapp.com",
+    "password": "secureAdminPassword123!",
+    "role": "admin"
 }

@@ -2,11 +2,20 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log("✅ MongoDB Connected");
+        if (!process.env.MONGO_URI) {
+            throw new Error("MONGO_URI is not defined in .env");
+        }
+
+        const conn = await mongoose.connect(process.env.MONGO_URI, {
+            serverSelectionTimeoutMS: 10000,
+        });
+
+        console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
     } catch (error) {
-        console.error("❌ DB Error:", error.message);
-        process.exit(1);
+        console.error("❌ MongoDB Connection Failed");
+        console.error(error.message);
+
+        throw error;
     }
 };
 
